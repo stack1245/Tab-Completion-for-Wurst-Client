@@ -1,7 +1,7 @@
-# Wurst Tab Complete
+# Tab Completion for Wurst Client
 
-[![Release](https://img.shields.io/github/v/release/stack1245/Wurst-Tab-Complete)](https://github.com/stack1245/Wurst-Tab-Complete/releases/latest)
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.4%20%7C%2026.4.1-62B47A)](https://github.com/stack1245/Wurst-Tab-Complete/releases/latest)
+[![Release](https://img.shields.io/github/v/release/stack1245/Tab-Completion-for-Wurst-Client)](https://github.com/stack1245/Tab-Completion-for-Wurst-Client/releases/latest)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4%20%7C%2026.4.1-62B47A)](https://github.com/stack1245/Tab-Completion-for-Wurst-Client/releases/latest)
 [![Loader](https://img.shields.io/badge/Loader-Fabric-DBD0B4)](https://fabricmc.net/)
 [![Wurst](https://img.shields.io/badge/Wurst%20Client-v7.58-orange)](https://github.com/Wurst-Imperium/Wurst7)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](https://www.gnu.org/licenses/gpl-3.0.txt)
@@ -24,7 +24,7 @@ Client-side Fabric addon for **Wurst Client** (`v7.58`, Minecraft `26.4` / `26.4
 ## Installation
 
 1. Install **Fabric Loader** (`>=0.18.3`), **Fabric API** (`>=0.169.1`), and **Wurst Client v7.58** for Minecraft `26.4` or `26.4.1` (Java `25`).
-2. Download `wurst-tab-complete-1.0.0-fabric-mc26.4-26.4.1.jar` from [Releases](https://github.com/stack1245/Wurst-Tab-Complete/releases/latest).
+2. Download `tab-completion-for-wurst-client-1.0.0-fabric-mc26.4-26.4.1.jar` from [Releases](https://github.com/stack1245/Tab-Completion-for-Wurst-Client/releases/latest).
 3. Place the JAR into your `.minecraft/mods` folder alongside Wurst Client.
 
 ## Build & Test
@@ -37,4 +37,4 @@ Client-side Fabric addon for **Wurst Client** (`v7.58`, Minecraft `26.4` / `26.4
 .\gradlew.bat '-PtargetMinecraft=26.4' test jar
 ```
 
-Built release JARs are output to `releases/wurst-tab-complete-1.0.0-fabric-mc26.4-26.4.1.jar`.
+Built release JARs are output to `releases/tab-completion-for-wurst-client-1.0.0-fabric-mc26.4-26.4.1.jar`.
