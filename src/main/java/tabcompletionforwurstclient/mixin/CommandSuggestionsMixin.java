@@ -1,4 +1,4 @@
-package wursttabcomplete.mixin;
+package tabcompletionforwurstclient.mixin;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -17,9 +17,9 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.commands.SuggestionBox;
 import net.minecraft.util.FormattedCharSequence;
 import net.wurstclient.WurstClient;
-import wursttabcomplete.WurstCompletionContext;
-import wursttabcomplete.WurstTabCompleter;
-import wursttabcomplete.WurstTabCompleter.CompletionResult;
+import tabcompletionforwurstclient.TabCompletionEngine;
+import tabcompletionforwurstclient.TabCompletionEngine.CompletionResult;
+import tabcompletionforwurstclient.WurstCompletionContext;
 
 @Mixin(CommandSuggestions.class)
 public abstract class CommandSuggestionsMixin {
@@ -76,13 +76,13 @@ public abstract class CommandSuggestionsMixin {
     protected abstract void recomputeUsageBoxWidth();
 
     @Inject(method = "updateCommandInfo()V", at = @At("HEAD"), cancellable = true)
-    private void wurstTabComplete$onUpdateCommandInfo(CallbackInfo ci) {
+    private void tabCompletionForWurstClient$onUpdateCommandInfo(CallbackInfo ci) {
         if (this.commandsOnly || !WurstClient.INSTANCE.isEnabled()) {
             return;
         }
 
         String value = this.input.getValue();
-        if (!WurstTabCompleter.isWurstCommandInput(value)) {
+        if (!TabCompletionEngine.isWurstCommandInput(value)) {
             return;
         }
 
@@ -99,7 +99,7 @@ public abstract class CommandSuggestionsMixin {
         this.input.setSuggestion(null);
         this.suggestions = null;
 
-        CompletionResult result = WurstTabCompleter.complete(
+        CompletionResult result = TabCompletionEngine.complete(
             WurstCompletionContext.INSTANCE,
             value,
             this.input.getCursorPosition()

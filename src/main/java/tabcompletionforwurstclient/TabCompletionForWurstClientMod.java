@@ -1,10 +1,10 @@
-package wursttabcomplete;
+package tabcompletionforwurstclient;
 
 import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public final class WurstTabCompletionMod implements ClientModInitializer {
+public final class TabCompletionForWurstClientMod implements ClientModInitializer {
     public static final String MOD_ID = "tab_completion_for_wurst_client";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 

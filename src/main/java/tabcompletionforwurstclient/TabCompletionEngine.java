@@ -1,4 +1,4 @@
-package wursttabcomplete;
+package tabcompletionforwurstclient;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -12,13 +12,13 @@ import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
 
-import wursttabcomplete.CompletionContext.BlockPosHint;
-import wursttabcomplete.CompletionContext.CommandInfo;
-import wursttabcomplete.CompletionContext.FeatureInfo;
-import wursttabcomplete.CompletionContext.SettingInfo;
-import wursttabcomplete.CompletionContext.SettingKind;
+import tabcompletionforwurstclient.CompletionContext.BlockPosHint;
+import tabcompletionforwurstclient.CompletionContext.CommandInfo;
+import tabcompletionforwurstclient.CompletionContext.FeatureInfo;
+import tabcompletionforwurstclient.CompletionContext.SettingInfo;
+import tabcompletionforwurstclient.CompletionContext.SettingKind;
 
-public final class WurstTabCompleter {
+public final class TabCompletionEngine {
     private static final List<String> COMMON_KEYS = List.of(
         "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
         "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
@@ -48,7 +48,7 @@ public final class WurstTabCompleter {
 
     private record Token(String text, int start, int end) {}
 
-    private WurstTabCompleter() {}
+    private TabCompletionEngine() {}
 
     public static boolean isWurstCommandInput(String input) {
         if (input == null) {

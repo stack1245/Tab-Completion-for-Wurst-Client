@@ -1,4 +1,4 @@
-package wursttabcomplete;
+package tabcompletionforwurstclient;
 
 import java.awt.Color;
 import java.nio.file.Path;

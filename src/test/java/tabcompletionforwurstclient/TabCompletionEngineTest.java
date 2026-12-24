@@ -1,4 +1,4 @@
-package wursttabcomplete;
+package tabcompletionforwurstclient;
 
 import java.util.List;
 import java.util.Optional;
@@ -7,138 +7,138 @@ import com.mojang.brigadier.context.StringRange;
 import com.mojang.brigadier.suggestion.Suggestion;
 import org.junit.jupiter.api.Test;
 
-import wursttabcomplete.CompletionContext.BlockPosHint;
-import wursttabcomplete.CompletionContext.CommandInfo;
-import wursttabcomplete.CompletionContext.FeatureInfo;
-import wursttabcomplete.CompletionContext.SettingInfo;
-import wursttabcomplete.CompletionContext.SettingKind;
-import wursttabcomplete.WurstTabCompleter.CompletionResult;
+import tabcompletionforwurstclient.CompletionContext.BlockPosHint;
+import tabcompletionforwurstclient.CompletionContext.CommandInfo;
+import tabcompletionforwurstclient.CompletionContext.FeatureInfo;
+import tabcompletionforwurstclient.CompletionContext.SettingInfo;
+import tabcompletionforwurstclient.CompletionContext.SettingKind;
+import tabcompletionforwurstclient.TabCompletionEngine.CompletionResult;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-final class WurstTabCompleterTest {
+final class TabCompletionEngineTest {
 
     private static final CompletionContext FIXTURE = new FixtureContext();
 
     @Test
     void detectsOnlyDotCommands() {
-        assertTrue(WurstTabCompleter.isWurstCommandInput("."));
-        assertTrue(WurstTabCompleter.isWurstCommandInput(".t Killaura"));
-        assertTrue(WurstTabCompleter.isWurstCommandInput("   .help"));
-        assertFalse(WurstTabCompleter.isWurstCommandInput("/gamemode creative"));
-        assertFalse(WurstTabCompleter.isWurstCommandInput("hello .world"));
-        assertFalse(WurstTabCompleter.isWurstCommandInput(""));
-        assertFalse(WurstTabCompleter.isWurstCommandInput(null));
+        assertTrue(TabCompletionEngine.isWurstCommandInput("."));
+        assertTrue(TabCompletionEngine.isWurstCommandInput(".t Killaura"));
+        assertTrue(TabCompletionEngine.isWurstCommandInput("   .help"));
+        assertFalse(TabCompletionEngine.isWurstCommandInput("/gamemode creative"));
+        assertFalse(TabCompletionEngine.isWurstCommandInput("hello .world"));
+        assertFalse(TabCompletionEngine.isWurstCommandInput(""));
+        assertFalse(TabCompletionEngine.isWurstCommandInput(null));
     }
 
     @Test
     void completesCommandNamesWithDescriptions() {
-        CompletionResult all = WurstTabCompleter.complete(FIXTURE, ".", 1);
+        CompletionResult all = TabCompletionEngine.complete(FIXTURE, ".", 1);
         assertEquals(StringRange.between(0, 1), all.suggestions().getRange());
         List<String> texts = texts(all);
         assertTrue(texts.contains(".t"));
         assertTrue(texts.contains(".setmode"));
         assertTrue(texts.contains(".xray"));
 
-        CompletionResult filtered = WurstTabCompleter.complete(FIXTURE, ".se", 3);
+        CompletionResult filtered = TabCompletionEngine.complete(FIXTURE, ".se", 3);
         assertEquals(List.of(".setblock", ".setcheckbox", ".setcolor", ".setmode", ".setslider", ".settings"), texts(filtered));
         assertNotNull(filtered.suggestions().getList().get(0).getTooltip());
     }
 
     @Test
     void completesToggleHackAndState() {
-        CompletionResult hacks = WurstTabCompleter.complete(FIXTURE, ".t ki", 5);
+        CompletionResult hacks = TabCompletionEngine.complete(FIXTURE, ".t ki", 5);
         assertEquals(StringRange.between(3, 5), hacks.suggestions().getRange());
         assertEquals(List.of("Killaura"), texts(hacks));
 
-        CompletionResult states = WurstTabCompleter.complete(FIXTURE, ".t Killaura ", 12);
+        CompletionResult states = TabCompletionEngine.complete(FIXTURE, ".t Killaura ", 12);
         assertEquals(StringRange.between(12, 12), states.suggestions().getRange());
         assertEquals(List.of("off", "on"), texts(states));
     }
 
     @Test
     void completesSetModeSetCheckboxSetSliderSetBlockSetColor() {
-        assertEquals(List.of("Killaura", "Nuker"), texts(WurstTabCompleter.complete(FIXTURE, ".setmode ", 9)));
-        assertEquals(List.of("Attack_Speed_Mode"), texts(WurstTabCompleter.complete(FIXTURE, ".setmode Killaura ", 18)));
+        assertEquals(List.of("Killaura", "Nuker"), texts(TabCompletionEngine.complete(FIXTURE, ".setmode ", 9)));
+        assertEquals(List.of("Attack_Speed_Mode"), texts(TabCompletionEngine.complete(FIXTURE, ".setmode Killaura ", 18)));
         assertEquals(
             List.of("Fast", "next", "Normal", "prev"),
-            texts(WurstTabCompleter.complete(FIXTURE, ".setmode Killaura Attack_Speed_Mode ", 36))
+            texts(TabCompletionEngine.complete(FIXTURE, ".setmode Killaura Attack_Speed_Mode ", 36))
         );
 
-        assertEquals(List.of("Killaura"), texts(WurstTabCompleter.complete(FIXTURE, ".setcheckbox ", 13)));
-        assertEquals(List.of("off", "on", "toggle"), texts(WurstTabCompleter.complete(FIXTURE, ".setcheckbox Killaura Filter_Players ", 37)));
+        assertEquals(List.of("Killaura"), texts(TabCompletionEngine.complete(FIXTURE, ".setcheckbox ", 13)));
+        assertEquals(List.of("off", "on", "toggle"), texts(TabCompletionEngine.complete(FIXTURE, ".setcheckbox Killaura Filter_Players ", 37)));
 
         assertEquals(
             List.of("1", "4.25", "4.5", "6", "less", "more"),
-            texts(WurstTabCompleter.complete(FIXTURE, ".setslider Killaura Range ", 26))
+            texts(TabCompletionEngine.complete(FIXTURE, ".setslider Killaura Range ", 26))
         );
 
         assertEquals(
             List.of("deepslate_diamond_ore", "diamond_ore"),
-            texts(WurstTabCompleter.complete(FIXTURE, ".setblock Nuker ID d", 20))
+            texts(TabCompletionEngine.complete(FIXTURE, ".setblock Nuker ID d", 20))
         );
         assertEquals(
             List.of("minecraft:deepslate_diamond_ore", "minecraft:diamond_ore"),
-            texts(WurstTabCompleter.complete(FIXTURE, ".setblock Nuker ID minecraft:d", 30))
+            texts(TabCompletionEngine.complete(FIXTURE, ".setblock Nuker ID minecraft:d", 30))
         );
 
-        List<String> colors = texts(WurstTabCompleter.complete(FIXTURE, ".setcolor ClickGUI AC #", 23));
+        List<String> colors = texts(TabCompletionEngine.complete(FIXTURE, ".setcolor ClickGUI AC #", 23));
         assertTrue(colors.contains("#112233"));
         assertTrue(colors.contains("#FF0000"));
     }
 
     @Test
     void completesBlockListItemListAndXray() {
-        assertEquals(List.of("add", "list", "remove", "reset"), texts(WurstTabCompleter.complete(FIXTURE, ".blocklist Nuker MultiID_List ", 30)));
-        assertEquals(List.of("gravel"), texts(WurstTabCompleter.complete(FIXTURE, ".blocklist Nuker MultiID_List remove ", 37)));
+        assertEquals(List.of("add", "list", "remove", "reset"), texts(TabCompletionEngine.complete(FIXTURE, ".blocklist Nuker MultiID_List ", 30)));
+        assertEquals(List.of("gravel"), texts(TabCompletionEngine.complete(FIXTURE, ".blocklist Nuker MultiID_List remove ", 37)));
 
-        assertEquals(List.of("diamond_sword", "dirt"), texts(WurstTabCompleter.complete(FIXTURE, ".itemlist AutoDrop Items add d", 30)));
-        assertEquals(List.of("diamond_sword"), texts(WurstTabCompleter.complete(FIXTURE, ".itemlist AutoDrop Items add diam", 33)));
-        assertEquals(List.of("dirt"), texts(WurstTabCompleter.complete(FIXTURE, ".itemlist AutoDrop Items remove ", 32)));
+        assertEquals(List.of("diamond_sword", "dirt"), texts(TabCompletionEngine.complete(FIXTURE, ".itemlist AutoDrop Items add d", 30)));
+        assertEquals(List.of("diamond_sword"), texts(TabCompletionEngine.complete(FIXTURE, ".itemlist AutoDrop Items add diam", 33)));
+        assertEquals(List.of("dirt"), texts(TabCompletionEngine.complete(FIXTURE, ".itemlist AutoDrop Items remove ", 32)));
 
-        assertEquals(List.of("diamond_ore"), texts(WurstTabCompleter.complete(FIXTURE, ".xray remove d", 14)));
-        assertEquals(List.of("deepslate_diamond_ore", "diamond_ore"), texts(WurstTabCompleter.complete(FIXTURE, ".xray add d", 11)));
+        assertEquals(List.of("diamond_ore"), texts(TabCompletionEngine.complete(FIXTURE, ".xray remove d", 14)));
+        assertEquals(List.of("deepslate_diamond_ore", "diamond_ore"), texts(TabCompletionEngine.complete(FIXTURE, ".xray add d", 11)));
     }
 
     @Test
     void completesKeybindsIncludingSemicolonChaining() {
-        List<String> keys = texts(WurstTabCompleter.complete(FIXTURE, ".bind r", 7));
+        List<String> keys = texts(TabCompletionEngine.complete(FIXTURE, ".bind r", 7));
         assertTrue(keys.contains("r"));
         assertTrue(keys.contains("right.shift"));
 
-        CompletionResult chained = WurstTabCompleter.complete(FIXTURE, ".bind r Killaura;cr", 19);
+        CompletionResult chained = TabCompletionEngine.complete(FIXTURE, ".bind r Killaura;cr", 19);
         assertEquals(StringRange.between(17, 19), chained.suggestions().getRange());
         assertEquals(List.of("Criticals"), texts(chained));
 
-        assertEquals(List.of("r", "right.shift"), texts(WurstTabCompleter.complete(FIXTURE, ".unbind ", 8)));
-        assertEquals(List.of("pvp.json"), texts(WurstTabCompleter.complete(FIXTURE, ".binds load-profile ", 20)));
+        assertEquals(List.of("r", "right.shift"), texts(TabCompletionEngine.complete(FIXTURE, ".unbind ", 8)));
+        assertEquals(List.of("pvp.json"), texts(TabCompletionEngine.complete(FIXTURE, ".binds load-profile ", 20)));
     }
 
     @Test
     void completesPlayersEntitiesCoordinatesAndPotions() {
-        assertEquals(List.of("Alex", "all", "Steve"), texts(WurstTabCompleter.complete(FIXTURE, ".addalt ", 8)));
-        assertEquals(List.of("chest", "feet", "hand", "head", "legs"), texts(WurstTabCompleter.complete(FIXTURE, ".copyitem Steve ", 16)));
-        assertEquals(List.of("Alex"), texts(WurstTabCompleter.complete(FIXTURE, ".friends remove ", 16)));
+        assertEquals(List.of("Alex", "all", "Steve"), texts(TabCompletionEngine.complete(FIXTURE, ".addalt ", 8)));
+        assertEquals(List.of("chest", "feet", "hand", "head", "legs"), texts(TabCompletionEngine.complete(FIXTURE, ".copyitem Steve ", 16)));
+        assertEquals(List.of("Alex"), texts(TabCompletionEngine.complete(FIXTURE, ".friends remove ", 16)));
 
-        assertEquals(List.of("-path", "100", "Alex", "Steve", "Zombie"), texts(WurstTabCompleter.complete(FIXTURE, ".goto ", 6)));
-        assertEquals(List.of("64"), texts(WurstTabCompleter.complete(FIXTURE, ".goto 100 ", 10)));
-        assertEquals(List.of("-200"), texts(WurstTabCompleter.complete(FIXTURE, ".goto 100 64 ", 13)));
+        assertEquals(List.of("-path", "100", "Alex", "Steve", "Zombie"), texts(TabCompletionEngine.complete(FIXTURE, ".goto ", 6)));
+        assertEquals(List.of("64"), texts(TabCompletionEngine.complete(FIXTURE, ".goto 100 ", 10)));
+        assertEquals(List.of("-200"), texts(TabCompletionEngine.complete(FIXTURE, ".goto 100 64 ", 13)));
 
-        assertEquals(List.of("speed", "strength"), texts(WurstTabCompleter.complete(FIXTURE, ".potion add s", 13)));
-        assertEquals(List.of("1", "10", "2", "255", "3", "5"), texts(WurstTabCompleter.complete(FIXTURE, ".potion add speed ", 18)));
-        assertEquals(List.of("180", "30", "300", "60", "600"), texts(WurstTabCompleter.complete(FIXTURE, ".potion add speed 2 ", 20)));
-        assertEquals(List.of("strength"), texts(WurstTabCompleter.complete(FIXTURE, ".potion add speed 2 60 str", 26)));
+        assertEquals(List.of("speed", "strength"), texts(TabCompletionEngine.complete(FIXTURE, ".potion add s", 13)));
+        assertEquals(List.of("1", "10", "2", "255", "3", "5"), texts(TabCompletionEngine.complete(FIXTURE, ".potion add speed ", 18)));
+        assertEquals(List.of("180", "30", "300", "60", "600"), texts(TabCompletionEngine.complete(FIXTURE, ".potion add speed 2 ", 20)));
+        assertEquals(List.of("strength"), texts(TabCompletionEngine.complete(FIXTURE, ".potion add speed 2 60 str", 26)));
     }
 
     @Test
     void completesProfilesTooManyHaxModifyAndUsageFallback() {
-        assertEquals(List.of("default.json"), texts(WurstTabCompleter.complete(FIXTURE, ".settings load-profile ", 23)));
-        assertEquals(List.of("combat.json"), texts(WurstTabCompleter.complete(FIXTURE, ".enabledhax load-profile ", 25)));
-        assertEquals(List.of("Killaura"), texts(WurstTabCompleter.complete(FIXTURE, ".toomanyhax unblock ", 20)));
-        assertEquals(List.of("custom_name"), texts(WurstTabCompleter.complete(FIXTURE, ".modify set c", 13)));
-        assertEquals(List.of("custom_name"), texts(WurstTabCompleter.complete(FIXTURE, ".viewcomp type c", 16)));
+        assertEquals(List.of("default.json"), texts(TabCompletionEngine.complete(FIXTURE, ".settings load-profile ", 23)));
+        assertEquals(List.of("combat.json"), texts(TabCompletionEngine.complete(FIXTURE, ".enabledhax load-profile ", 25)));
+        assertEquals(List.of("Killaura"), texts(TabCompletionEngine.complete(FIXTURE, ".toomanyhax unblock ", 20)));
+        assertEquals(List.of("custom_name"), texts(TabCompletionEngine.complete(FIXTURE, ".modify set c", 13)));
+        assertEquals(List.of("custom_name"), texts(TabCompletionEngine.complete(FIXTURE, ".viewcomp type c", 16)));
 
-        CompletionResult usageOnly = WurstTabCompleter.complete(FIXTURE, ".damage ", 8);
+        CompletionResult usageOnly = TabCompletionEngine.complete(FIXTURE, ".damage ", 8);
         assertTrue(usageOnly.suggestions().isEmpty());
         assertFalse(usageOnly.usageLines().isEmpty());
         assertTrue(usageOnly.usageLines().get(0).contains(".damage <amount>"));

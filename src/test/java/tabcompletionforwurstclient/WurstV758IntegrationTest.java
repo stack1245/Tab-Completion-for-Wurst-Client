@@ -1,4 +1,4 @@
-package wursttabcomplete;
+package tabcompletionforwurstclient;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -10,8 +10,8 @@ import net.wurstclient.command.CmdList;
 import net.wurstclient.command.Command;
 import org.junit.jupiter.api.Test;
 
-import wursttabcomplete.CompletionContext.CommandInfo;
-import wursttabcomplete.WurstTabCompleter.CompletionResult;
+import tabcompletionforwurstclient.CompletionContext.CommandInfo;
+import tabcompletionforwurstclient.TabCompletionEngine.CompletionResult;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -82,19 +82,19 @@ final class WurstV758IntegrationTest {
             @Override public List<String> getDataComponentTypeIds() { return List.of(); }
         };
 
-        CompletionResult root = WurstTabCompleter.complete(liveCmdOnlyContext, ".", 1);
+        CompletionResult root = TabCompletionEngine.complete(liveCmdOnlyContext, ".", 1);
         assertEquals(cmdList.countCmds(), root.suggestions().getList().size());
 
         // Every single Wurst command must complete its own name and not throw when given trailing space
         for (CommandInfo info : commandInfos) {
-            CompletionResult nameRes = WurstTabCompleter.complete(liveCmdOnlyContext, info.nameWithDot(), info.nameWithDot().length());
+            CompletionResult nameRes = TabCompletionEngine.complete(liveCmdOnlyContext, info.nameWithDot(), info.nameWithDot().length());
             assertTrue(
                 nameRes.suggestions().getList().stream().anyMatch(s -> s.getText().equalsIgnoreCase(info.nameWithDot())),
                 "Expected command self-completion for " + info.nameWithDot()
             );
 
             String withSpace = info.nameWithDot() + " ";
-            assertDoesNotThrow(() -> WurstTabCompleter.complete(liveCmdOnlyContext, withSpace, withSpace.length()));
+            assertDoesNotThrow(() -> TabCompletionEngine.complete(liveCmdOnlyContext, withSpace, withSpace.length()));
         }
     }
 }

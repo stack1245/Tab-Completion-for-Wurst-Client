@@ -1,4 +1,4 @@
-package wursttabcomplete;
+package tabcompletionforwurstclient;
 
 import java.util.List;
 import java.util.Optional;
