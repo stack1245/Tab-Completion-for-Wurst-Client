@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "wurst_tab_completion",
+  "version": "${version}",
+  "name": "Wurst Client Tab Completion",
+  "description": "Adds native Minecraft chat tab completion and inline syntax hints for Wurst Client dot-commands.",
+  "authors": [
+    "Custom Addon"
+  ],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "wursttabcomplete.WurstTabCompletionMod"
+    ]
+  },
+  "mixins": [
+    "wursttabcomplete.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.3",
+    "fabric-api": ">=0.169.1",
+    "minecraft": ">=26.4 <26.5",
+    "java": ">=25",
+    "wurst": "*"
+  }
+}
