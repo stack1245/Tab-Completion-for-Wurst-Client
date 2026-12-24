@@ -52,7 +52,7 @@ processResources {
 }
 
 jar {
-    archiveFileName = "wurst-tab-completion-${project.version}-fabric-mc26.4-26.4.1.jar"
+    archiveFileName = "wurst-tab-complete-${project.version}-fabric-mc26.4-26.4.1.jar"
 }
 
 tasks.register('releaseJar', Copy) {

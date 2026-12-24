@@ -1,4 +1,4 @@
-# Wurst Client Tab Completion
+# Wurst Tab Complete
 
 Fabric client addon for **Wurst Client v7.58** (Minecraft `26.4` / `26.4.1`) that adds native Minecraft chat tab completion, argument suggestions, tooltips, and inline syntax usage hints for Wurst `.` commands.
 
@@ -33,4 +33,4 @@ Fabric client addon for **Wurst Client v7.58** (Minecraft `26.4` / `26.4.1`) tha
 .\gradlew.bat -PtargetMinecraft=26.4 test jar
 ```
 
-Built release JARs are output to `releases/wurst-tab-completion-1.0.0-fabric-mc26.4-26.4.1.jar`.
+Built release JARs are output to `releases/wurst-tab-complete-1.0.0-fabric-mc26.4-26.4.1.jar`.

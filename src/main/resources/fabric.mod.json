@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "wurst_tab_completion",
+  "id": "wurst_tab_complete",
   "version": "${version}",
-  "name": "Wurst Client Tab Completion",
+  "name": "Wurst Tab Complete",
   "description": "Adds native Minecraft chat tab completion and inline syntax hints for Wurst Client dot-commands.",
   "authors": [
     "Custom Addon"
